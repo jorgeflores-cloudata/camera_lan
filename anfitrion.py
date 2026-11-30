@@ -302,15 +302,15 @@ class _Anfitrion:
         self.en_vivo = False
         self.salir = False
         self._minimizada_en_bandeja = False
-        self.calidad_actual = "media"
-        self.calidad_maxima = "media"
-        self.fps_actual = 10
-        self.fps_maximos = 10
+        self.calidad_actual = "maxima"
+        self.calidad_maxima = "maxima"
+        self.fps_actual = FPS_MAXIMOS
+        self.fps_maximos = FPS_MAXIMOS
         self.calidad_cliente = "maxima"
         self.fps_cliente = FPS_MAXIMOS
         self.pausa_local = False
         self.pausa_remota = False
-        self.permite_control = False
+        self.permite_control = True
         self.indice_camara = 0
         self.foto: ImageTk.PhotoImage | None = None
         self.fotograma_recibido = False
@@ -321,9 +321,9 @@ class _Anfitrion:
         self.ip = tk.StringVar(value=direcciones[0] if len(direcciones) == 1 else "")
         self.puerto = tk.StringVar(value="8443")
         self.camara = tk.StringVar(value="0")
-        self.calidad = tk.StringVar(value="Medium")
+        self.calidad = tk.StringVar(value=ETIQUETAS[self.calidad_maxima])
         self.fps = tk.StringVar(value=str(self.fps_maximos))
-        self.ajustes_remotos = tk.BooleanVar(value=False)
+        self.ajustes_remotos = tk.BooleanVar(value=True)
         self.estado = tk.StringVar(value="Camera off")
 
         self._construir(direcciones)

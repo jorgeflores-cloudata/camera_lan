@@ -1,6 +1,6 @@
 # LAN Camera
 
-Current version **1.8.0**. See the [changelog](CHANGELOG.md).
+Current version **1.8.1**. See the [changelog](CHANGELOG.md).
 
 Connect two devices to the same local network. Run **Share** on the Windows 11 device with the camera and **View** on the other device.
 
@@ -22,6 +22,8 @@ Enter the PIN when choosing **Open**, **Close connection**, or **Exit** from the
 2. Click **Enable LAN sharing** to start the local preview and allow devices on the LAN to connect. If Windows shows a firewall prompt, allow access on the private network you are using.
 3. On the other device, run **Launchers\Ver.cmd**. Enter the host's IPv4 address and port, then click **Connect**. **Find cameras** can fill the address and port for you.
 4. If the host enabled viewer controls, the viewer can pause, resume, and adjust quality and frame rate within local limits. Use **Disconnect** in the viewer to end its session. The host stays available for another viewer.
+
+The host starts with **Maximum** quality, **30 FPS**, and **Allow the viewer to pause and adjust quality and frame rate** selected. The Viewer also starts at **Maximum / 30 FPS**. You can change these settings before enabling sharing or connecting.
 
 The Viewer saves the IP address and port of the ten most recent successful connections on this device. Choose one from **Recent connections**, then click **Connect**. Connections with a previously saved camera identity also appear when the history is first created.
 

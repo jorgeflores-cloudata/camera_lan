@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — 2026-11-30
+
+- Selects **Maximum** quality and **30 FPS** by default in both the host and Viewer.
+- Enables the host's viewer-control option by default, allowing pause, resume, quality, and frame-rate changes within the host's limits.
+
 ## 1.8.0 — 2026-11-24
 
 - Adds **Maximum** quality: up to 3840×2160 (4K), JPEG quality 95, and a selectable frame-rate limit up to 30 FPS.

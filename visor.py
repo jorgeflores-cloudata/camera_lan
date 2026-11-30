@@ -39,8 +39,8 @@ _SEGUNDOS_SIN_IMAGEN = 5
 @dataclass(frozen=True)
 class _Ajustes:
     pausa: bool = False
-    calidad: str = "media"
-    fps: int = 8
+    calidad: str = "maxima"
+    fps: int = FPS_MAXIMOS
 
 
 @dataclass
@@ -161,8 +161,8 @@ class _Panel:
         self.host = tk.StringVar()
         self.puerto = tk.StringVar(value="8443")
         self.camara_elegida = tk.StringVar()
-        self.calidad = tk.StringVar(value=_ETIQUETAS_CALIDAD["media"])
-        self.fps = tk.StringVar(value="8")
+        self.calidad = tk.StringVar(value=_ETIQUETAS_CALIDAD["maxima"])
+        self.fps = tk.StringVar(value=str(FPS_MAXIMOS))
         self.estado = tk.StringVar(value="Disconnected")
         self.efectivos = tk.StringVar(value="Applied settings · —")
         self.aviso_ajustes = tk.StringVar()

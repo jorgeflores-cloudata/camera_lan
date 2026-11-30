@@ -81,7 +81,7 @@ class VistaPreviaTests(unittest.TestCase):
 
     def test_al_habilitar_muestra_previa_sin_enviar_fotogramas(self):
         self.host._habilitar()
-        self.crear_captura.assert_called_once_with(0, "media", 10, calidad_fuente="media", fps_fuente=10)
+        self.crear_captura.assert_called_once_with(0, "maxima", 30, calidad_fuente="maxima", fps_fuente=30)
 
         self.host._bucle()
 
@@ -166,7 +166,6 @@ class VistaPreviaTests(unittest.TestCase):
         self.host.previa.configure.assert_called_with(image=self.crear_foto.return_value, text="")
 
     def test_minimizar_desde_el_titulo_mantiene_el_video_y_los_controles(self):
-        self.host.ajustes_remotos.set(True)
         self.host._habilitar()
         self._conectar_visor()
         self.servidor.publicar.reset_mock()
@@ -215,7 +214,6 @@ class VistaPreviaTests(unittest.TestCase):
         self.host.acceso.solicitar.assert_not_called()
 
     def test_el_visor_puede_pausar_y_reanudar_mientras_el_anfitrion_esta_en_bandeja(self):
-        self.host.ajustes_remotos.set(True)
         self.host._habilitar()
         self._conectar_visor()
         self.servidor.publicar.reset_mock()
@@ -359,6 +357,7 @@ class VistaPreviaTests(unittest.TestCase):
         self.captura.ajustar.assert_called_with("alta", 12)
 
     def test_cliente_anterior_recibe_limites_compatibles_con_maximum_local(self):
+        self.host.ajustes_remotos.set(False)
         self.host.calidad.set("Maximum")
         self.host.fps.set("30")
         self.host._habilitar()

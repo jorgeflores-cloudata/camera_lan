@@ -50,7 +50,7 @@ class CalidadVisorTests(unittest.TestCase):
         ):
             visor._recibir(sesion, ("192.168.0.2", 8443), queue.SimpleQueue())
 
-        transporte.leer.assert_called_once_with(False, "media", 8)
+        transporte.leer.assert_called_once_with(False, "maxima", 30)
         sesion.cancelada.wait.assert_called_once()
         self.assertAlmostEqual(sesion.cancelada.wait.call_args.args[0], 1 / 30)
         transporte.cerrar.assert_called_once_with()
